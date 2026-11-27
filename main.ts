@@ -20,6 +20,13 @@ const paragraphs = [
 ];
 
 const text = paragraphs.join("\n\n");
+
+// The gate allows 1 to 1,000 characters. Fail loudly here instead of
+// writing an entry the scorer would refuse.
+if (text.length < 1 || text.length > 1000) {
+  throw new Error(`entry is ${text.length} characters, outside the 1-1000 range`);
+}
+
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), text, "utf8");
